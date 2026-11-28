@@ -1,0 +1,28 @@
+{
+  "title": "ツール統合サイト",
+  "items": [
+    {
+      "label": "ホーム",
+      "href": "index.html",
+      "icon": "home"
+    },
+    {
+      "label": "チャット",
+      "href": "chat.html",
+      "icon": "chat",
+      "description": "テキストチャット (WebRTC)"
+    },
+    {
+      "label": "ファイル共有",
+      "href": "file-share.html",
+      "icon": "folder",
+      "description": "P2Pファイル転送"
+    },
+    {
+      "label": "ミーティング",
+      "href": "meeting.html",
+      "icon": "video",
+      "description": "動画・音声・チャット統合"
+    }
+  ]
+}
