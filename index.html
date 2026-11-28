@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ツール統合サイト</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>ツール統合サイト</h1>
+      <p>WebRTCを活用したP2Pツール群。サーバーを介さず、ブラウザ同士で直接通信します。</p>
+    </header>
+
+    <div class="tool-grid">
+      <a href="chat.html" class="tool-card">
+        <span class="tag">WebRTC</span>
+        <h3>チャット</h3>
+        <p>テキストベースのリアルタイムチャット。ルームを作成して友人と会話できます。</p>
+      </a>
+
+      <a href="file-share.html" class="tool-card">
+        <span class="tag">WebRTC</span>
+        <h3>ファイル共有</h3>
+        <p>P2Pでファイルを直接送受信。大きなファイルもサーバーを経由せず転送できます。</p>
+      </a>
+
+      <a href="meeting.html" class="tool-card">
+        <span class="tag">WebRTC</span>
+        <h3>ミーティング</h3>
+        <p>動画・音声・チャットを統合したオンラインミーティングルーム。</p>
+      </a>
+    </div>
+
+    <section class="card mt-3">
+      <h2 style="margin-top:0; color: var(--accent); font-size:1.2rem;">使い方のポイント</h2>
+      <ul style="margin:0; padding-left:1.2rem; color: var(--text-muted); font-size:0.9rem;">
+        <li>初回アクセス時にユーザー名を登録します（このブラウザに保存されます）</li>
+        <li>各ツールでルーム名を入力 → 「作成」または「入場」</li>
+        <li>ルーム名を空にして「作成」すると、ランダムなIDが生成されます</li>
+        <li>パスワードを設定すると、正しいパスワードを知っている人だけが入場できます</li>
+        <li>すでに存在するルーム名では作成できません（入場のみ）</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
