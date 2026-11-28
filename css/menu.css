@@ -1,0 +1,211 @@
+/* menu.css - ハンバーガーメニュー専用スタイル */
+
+:root {
+  --menu-bg: #1e1e2e;
+  --menu-text: #cdd6f4;
+  --menu-muted: #a6adc8;
+  --menu-accent: #89b4fa;
+  --menu-border: #313244;
+  --menu-hover: #313244;
+  --menu-active: #45475a;
+}
+
+/* ハンバーガーボタン */
+.hamburger-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--menu-bg);
+  color: var(--menu-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background 0.2s, transform 0.2s;
+  border: 1px solid var(--menu-border);
+}
+
+.hamburger-btn:hover {
+  background: var(--menu-hover);
+  transform: scale(1.05);
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* オーバーレイ */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 950;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  backdrop-filter: blur(2px);
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* サイドメニュー */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(320px, 85vw);
+  background: var(--menu-bg);
+  color: var(--menu-text);
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.4);
+  border-right: 1px solid var(--menu-border);
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--menu-border);
+}
+
+.menu-site-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--menu-accent);
+}
+
+.menu-close-btn {
+  background: none;
+  border: none;
+  color: var(--menu-muted);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.menu-close-btn:hover {
+  color: var(--menu-text);
+}
+
+.menu-user {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--menu-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.user-label {
+  font-size: 0.75rem;
+  color: var(--menu-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.user-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #a6e3a1;
+}
+
+.menu-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.25rem;
+  color: var(--menu-text);
+  text-decoration: none;
+  transition: background 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.menu-item:hover {
+  background: var(--menu-hover);
+}
+
+.menu-item.active {
+  background: var(--menu-active);
+  border-left-color: var(--menu-accent);
+}
+
+.menu-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--menu-accent);
+}
+
+.menu-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.menu-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.menu-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.menu-desc {
+  font-size: 0.75rem;
+  color: var(--menu-muted);
+}
+
+.menu-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--menu-border);
+  text-align: center;
+  color: var(--menu-muted);
+  font-size: 0.75rem;
+}
+
+/* メインコンテンツがハンバーガーに被らないように */
+body {
+  padding-top: 0;
+}
+
+@media (max-width: 480px) {
+  .side-menu {
+    width: 100%;
+  }
+}
