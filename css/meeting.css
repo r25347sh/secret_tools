@@ -1,0 +1,126 @@
+/* meeting.css */
+
+.meeting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.meeting-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ctrl-btn:hover {
+  background: var(--border);
+}
+
+.ctrl-btn.active {
+  background: rgba(137, 180, 250, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ctrl-btn.muted,
+.ctrl-btn:not(.active) {
+  background: rgba(243, 139, 168, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.ctrl-btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #1e1e2e;
+}
+
+.ctrl-btn.danger:hover {
+  background: #f5a0b5;
+}
+
+.meeting-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .meeting-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  min-height: 320px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+.video-tile {
+  position: relative;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.video-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-tile .label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.video-tile.local .label {
+  background: rgba(137, 180, 250, 0.85);
+  color: #1e1e2e;
+}
+
+.meeting-chat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.meeting-chat .chat-messages {
+  flex: 1;
+  margin-bottom: 0.75rem;
+}
