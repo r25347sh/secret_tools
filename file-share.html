@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ツール統合サイト</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>ファイル共有</h1>
+      <p>WebRTCデータチャネルによるP2Pファイル転送。サーバーを経由せず直接送信します。</p>
+    </header>
+
+    <div id="room-panel" class="card room-panel">
+      <div class="form-group">
+        <label for="room-name">ルーム名（任意）</label>
+        <input type="text" id="room-name" placeholder="空欄で作成するとランダムIDが生成されます" maxlength="32" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="room-password">ルームパスワード（任意）</label>
+        <input type="password" id="room-password" placeholder="設定する場合のみ入力" maxlength="64" autocomplete="new-password">
+      </div>
+
+      <div id="room-actions" class="room-actions btn-group">
+        <button id="btn-create" class="btn btn-success">作成</button>
+        <button id="btn-join" class="btn btn-primary">入場</button>
+      </div>
+
+      <div id="room-status" class="room-status"></div>
+    </div>
+
+    <div id="share-panel" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <div>
+          <strong id="current-room-label">ルーム: -</strong>
+          <span id="role-badge" class="tag" style="margin-left:0.5rem;"></span>
+        </div>
+        <button id="btn-leave" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.85rem;">退出</button>
+      </div>
+
+      <div class="form-group">
+        <label for="file-input">送信するファイルを選択</label>
+        <input type="file" id="file-input" multiple>
+      </div>
+
+      <button id="btn-send-files" class="btn btn-primary btn-block" disabled>選択したファイルを送信</button>
+
+      <div id="transfer-list" class="mt-2"></div>
+
+      <div id="received-files" class="mt-3">
+        <h3 style="font-size:1rem; color:var(--accent); margin-bottom:0.75rem;">受信ファイル</h3>
+        <div id="received-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/webrtc-common.js"></script>
+  <script src="js/file-share.js"></script>
+</body>
+</html>
